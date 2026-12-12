@@ -1,0 +1,227 @@
+{
+ "reference_loss": 16.102814343313668,
+ "n_cycles": 5,
+ "reference_LH_FSH_ratio": 1.6723188298605807,
+ "targets": [
+  {
+   "feature": "cycle_length",
+   "note": "mean cycle length (days)",
+   "kind": "two-sided",
+   "target": 28.0,
+   "scale": 1.5,
+   "model": 28.9,
+   "penalty": 0.35999999999999893
+  },
+  {
+   "feature": "cycle_length_sd",
+   "note": "regular cycles",
+   "kind": "at-most",
+   "target": 0.0,
+   "scale": 1.0,
+   "model": 0.1224744871391589,
+   "penalty": 0.015
+  },
+  {
+   "feature": "luteal_P4_peak",
+   "note": "mid-luteal progesterone (ng/mL)",
+   "kind": "two-sided",
+   "target": 12.0,
+   "scale": 3.0,
+   "model": 8.365509667215491,
+   "penalty": 1.467724442122672
+  },
+  {
+   "feature": "LH_surge_peak",
+   "note": "LH surge (IU/L)",
+   "kind": "two-sided",
+   "target": 50.0,
+   "scale": 20.0,
+   "model": 26.020070594245333,
+   "penalty": 1.4375925357624435
+  },
+  {
+   "feature": "E2_preovulatory_peak",
+   "note": "pre-ovulatory oestradiol (pg/mL)",
+   "kind": "two-sided",
+   "target": 260.0,
+   "scale": 50.0,
+   "model": 252.4683594361292,
+   "penalty": 0.02269024383333768
+  },
+  {
+   "feature": "ovulated_mass",
+   "note": "one follicle ovulated per cycle (model units)",
+   "kind": "two-sided",
+   "target": 1.3,
+   "scale": 0.15,
+   "model": 1.1706968350528073,
+   "penalty": 0.7430803762382637
+  },
+  {
+   "feature": "lead_follicle",
+   "note": "dominant follicle diameter before ovulation (mm)",
+   "kind": "two-sided",
+   "target": 19.5,
+   "scale": 1.0,
+   "model": 20.721670945602362,
+   "penalty": 1.4924798993289699
+  },
+  {
+   "feature": "second_follicle",
+   "note": "no co-dominant follicle (mm)",
+   "kind": "at-most",
+   "target": 11.0,
+   "scale": 1.0,
+   "model": 2.1436459766607534,
+   "penalty": 0.0
+  },
+  {
+   "feature": "cohort_5mm",
+   "note": "follicles (both ovaries) reaching 5 mm per wave",
+   "kind": "two-sided",
+   "target": 6.0,
+   "scale": 2.0,
+   "model": 1.0,
+   "penalty": 6.25
+  },
+  {
+   "feature": "FSH_intercycle_peak",
+   "note": "luteal-follicular FSH rise (IU/L)",
+   "kind": "two-sided",
+   "target": 8.0,
+   "scale": 2.0,
+   "model": 8.390632697481545,
+   "penalty": 0.038148476085426986
+  },
+  {
+   "feature": "LH_floor",
+   "note": "luteal LH does not collapse (IU/L)",
+   "kind": "at-least",
+   "target": 2.0,
+   "scale": 0.5,
+   "model": 2.3255566954112274,
+   "penalty": 0.0
+  },
+  {
+   "feature": "luteal_length",
+   "note": "days with P4 above 3 ng/mL",
+   "kind": "two-sided",
+   "target": 12.5,
+   "scale": 1.0,
+   "model": 12.9,
+   "penalty": 0.16000000000000028
+  },
+  {
+   "feature": "growth_10_18mm",
+   "note": "days for the dominant follicle to grow 10 to 18 mm",
+   "kind": "at-least",
+   "target": 5.0,
+   "scale": 0.7,
+   "model": 4.3,
+   "penalty": 1.0000000000000004
+  },
+  {
+   "feature": "surge_generator_floor",
+   "note": "surge generator quiet between surges",
+   "kind": "at-most",
+   "target": 0.03,
+   "scale": 0.02,
+   "model": -1.5123675908858712e-06,
+   "penalty": 0.0
+  },
+  {
+   "feature": "T_mean",
+   "note": "total testosterone (ng/mL)",
+   "kind": "two-sided",
+   "target": 0.33,
+   "scale": 0.08,
+   "model": 0.30943677240225775,
+   "penalty": 0.06606973894321076
+  },
+  {
+   "feature": "AMH_mean",
+   "note": "AMH (ng/mL)",
+   "kind": "two-sided",
+   "target": 3.0,
+   "scale": 0.8,
+   "model": 3.475336982017124,
+   "penalty": 0.3530394476142933
+  },
+  {
+   "feature": "SHBG_mean",
+   "note": "SHBG (nmol/L)",
+   "kind": "two-sided",
+   "target": 60.0,
+   "scale": 12.0,
+   "model": 61.784530042212566,
+   "penalty": 0.022114912996938768
+  },
+  {
+   "feature": "pulse_freq_max",
+   "note": "late-follicular pulse frequency (per hour)",
+   "kind": "two-sided",
+   "target": 0.85,
+   "scale": 0.15,
+   "model": 0.9781462095105607,
+   "penalty": 0.7298422671966461
+  },
+  {
+   "feature": "pulse_freq_min",
+   "note": "mid-luteal pulse frequency (per hour)",
+   "kind": "two-sided",
+   "target": 0.3,
+   "scale": 0.15,
+   "model": 0.4005522629563529,
+   "penalty": 0.44936700380637945
+  },
+  {
+   "feature": "AFC_mean",
+   "note": "follicles 2-9 mm per ovary",
+   "kind": "two-sided",
+   "target": 11.0,
+   "scale": 3.0,
+   "model": 11.646805723096644,
+   "penalty": 0.046484182603397005
+  },
+  {
+   "feature": "LH_mean",
+   "note": "cycle-mean LH (IU/L), NHANES median 6.8",
+   "kind": "two-sided",
+   "target": 6.5,
+   "scale": 1.5,
+   "model": 7.608937105463564,
+   "penalty": 0.5465517794995147
+  },
+  {
+   "feature": "FSH_mean",
+   "note": "cycle-mean FSH (IU/L), NHANES median 5.5",
+   "kind": "two-sided",
+   "target": 5.5,
+   "scale": 1.0,
+   "model": 4.549932088068346,
+   "penalty": 0.9026290372821738
+  }
+ ],
+ "archetypes": {
+  "neuroendocrine": {
+   "pulse_freq_mean": 0.8752162515967691,
+   "LH_FSH_ratio": 2.2523493872739713,
+   "ovulations_last_90d": 3,
+   "AFC_mean": 11.67870046308066,
+   "T_mean": 0.3125142602290056,
+   "AMH_mean": 3.4988457595332796,
+   "lead_max_last_90d": 20.869830172329266
+  },
+  "combined": {
+   "pulse_freq_mean": 1.067335879664845,
+   "LH_FSH_ratio": 1.5613540846670844,
+   "ovulations_last_90d": 0,
+   "AFC_mean": 19.153355025999826,
+   "T_mean": 0.7024410352549778,
+   "AMH_mean": 6.8908743482911285,
+   "lead_max_last_90d": 18.433147017488782
+  },
+  "combined_letrozole_ovulations": 0
+ },
+ "total_loss": 38.29926758243042
+}

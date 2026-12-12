@@ -1,0 +1,148 @@
+{
+ "generated": "2026-12-12 12:05",
+ "seconds": 1135.8,
+ "benchmarks": [
+  {
+   "key": "healthy_cycle",
+   "title": "Healthy reference cycle",
+   "source": "reference physiology; teede2023",
+   "target": "28-day ovulatory cycle with LH surge, luteal P4 > 8 ng/mL, single dominant follicle",
+   "model": {
+    "mean_cycle_length": 28.916666666666668,
+    "n_ovulations": 4,
+    "P4_peak": 8.366444014729128,
+    "LH_peak": 26.112076966254538,
+    "E2_peak": 253.521502136382,
+    "lead_at_ovulation": 18.010114394846397,
+    "AFC_mean": 11.655208769336712,
+    "LH_mean": 7.636349229746546,
+    "FSH_mean": 4.439740687402983
+   },
+   "rule": "all component checks pass",
+   "passed": true,
+   "kind": "quantitative",
+   "notes": "",
+   "details": {
+    "cycle_length_25_32": true,
+    "one_ovulation_per_cycle": true,
+    "luteal_P4_peak_ge_8": true,
+    "LH_surge_peak_ge_25": true,
+    "E2_peak_150_400": true,
+    "lead_follicle_16_25": true,
+    "AFC_below_PCOM": true
+   }
+  },
+  {
+   "key": "amh_phenotype_order",
+   "title": "AMH ordering across Rotterdam phenotypes",
+   "source": "schwenckcarvalho2026",
+   "target": "A > D ~ C > B (11.49, 8.97, 7.98, 6.25 ng/mL)",
+   "model": {
+    "median_AMH": {
+     "A": 11.05754089188586,
+     "B": 6.4948858361066515,
+     "C": 5.119486004157303,
+     "D": 13.000433684995354
+    },
+    "n": {
+     "A": 32,
+     "B": 7,
+     "C": 8,
+     "D": 58
+    }
+   },
+   "rule": "A > max(C, D) and min(C, D) > B",
+   "passed": false,
+   "kind": "ordinal",
+   "notes": "",
+   "details": {}
+  },
+  {
+   "key": "pcos_prevalence",
+   "title": "Emergent Rotterdam PCOS prevalence",
+   "source": "gao2025; teede2023",
+   "target": "about 11-13% of reproductive-age women",
+   "model": {
+    "prevalence": 0.05344419346001813
+   },
+   "rule": "6% <= prevalence <= 20%",
+   "passed": false,
+   "kind": "quantitative",
+   "notes": "Prevalence is not a calibration target; NHANES women with no period in 12 months are excluded from the reference sample, which biases the comparison downward.",
+   "details": {}
+  },
+  {
+   "key": "legro2014_letrozole",
+   "title": "Per-cycle ovulation on letrozole in anovulatory PCOS",
+   "source": "legro2014",
+   "target": "61.7% (834/1352 cycles)",
+   "model": {
+    "per_cycle_ovulation": 0.03333333333333333,
+    "n_virtual_patients": 30
+   },
+   "rule": "within 15 percentage points of 61.7%",
+   "passed": false,
+   "kind": "quantitative",
+   "notes": "",
+   "details": {}
+  },
+  {
+   "key": "melin2024_met_vs_cocp",
+   "title": "Metformin versus combined oral contraceptive",
+   "source": "melin2024",
+   "target": "metformin minus COCP: SHBG -118.61 nmol/L, FAI +7.08, insulin -27.12 pmol/L",
+   "model": {
+    "SHBG_met_minus_cocp": -103.59152303127904,
+    "FAI_met_minus_cocp": 3.9775800268839414,
+    "insulin_met_minus_cocp_pmol": -9.858941051106315,
+    "n_virtual_patients": 30
+   },
+   "rule": "SHBG difference < -40, FAI difference > +1, insulin difference < 0",
+   "passed": true,
+   "kind": "directional",
+   "notes": "",
+   "details": {}
+  },
+  {
+   "key": "gao2025_subtype_persistence",
+   "title": "Lock-in by data-driven subtype versus 6.5-year persistence",
+   "source": "gao2025",
+   "target": "persistence LH 74.8% > HA 67.2% > SHBG 52.8% > OB 50.9%",
+   "model": {
+    "mean_lock_in": {
+     "HA": 0.8741666666666666,
+     "OB": 0.7466666666666666,
+     "SHBG": 0.855,
+     "LH": 0.9533333333333334
+    },
+    "n": {
+     "HA": 33,
+     "OB": 26,
+     "SHBG": 25,
+     "LH": 21
+    },
+    "spearman_rho": 1.0
+   },
+   "rule": "Spearman rho >= 0.6 and the highest lock-in in LH-PCOS or HA-PCOS",
+   "passed": true,
+   "kind": "ordinal",
+   "notes": "Subtypes are assigned by a nearest-signature rule on standardised labs, not by the published ridge equations, which were not available as coefficients.",
+   "details": {}
+  },
+  {
+   "key": "vankeizerswaard2022_ageing",
+   "title": "Follicle-pool decline lowers lock-in",
+   "source": "vankeizerswaard2022",
+   "target": "phenotype A becomes less prevalent and cycles more regular with age",
+   "model": {
+    "lock_in_baseline": 0.9944444444444445,
+    "lock_in_pool_minus_30pct": 0.0
+   },
+   "rule": "lock-in decreases when the recruitable pool falls by 30%",
+   "passed": true,
+   "kind": "directional",
+   "notes": "Ageing is represented only by pool size; other age effects are not modelled.",
+   "details": {}
+  }
+ ]
+}

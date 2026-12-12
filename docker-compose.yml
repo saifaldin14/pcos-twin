@@ -1,0 +1,23 @@
+services:
+  twin:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PCOS_TWIN_LLM_PROVIDER: ${PCOS_TWIN_LLM_PROVIDER:-ollama}
+      PCOS_TWIN_LLM_MODEL: ${PCOS_TWIN_LLM_MODEL:-llama3.2:3b}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - jobs:/app/data
+    depends_on:
+      - ollama
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    profiles: ["llm"]
+volumes:
+  jobs:
+  ollama:

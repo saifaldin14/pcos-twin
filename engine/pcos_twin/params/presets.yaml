@@ -1,0 +1,33 @@
+# Named parameter presets (overrides of defaults.yaml).
+# PCOS presets are mechanistic archetypes for development, demonstration and validation;
+# they are not fitted to any individual. Subtype archetypes share a moderate background
+# (feedback gain 0.6, theca activity 1.45, recruitable pool 36) and add one dominant
+# defect named after the data-driven subtypes of Gao 2025.
+healthy:
+  label: Ovulatory reference
+  description: Calibrated reference woman (BMI about 22.6 kg/m2) with regular 28-day cycles.
+  overrides: {}
+at_risk:
+  label: Background PCOS traits, still cycling
+  description: Moderate feedback, theca and follicle-pool shifts without a dominant defect; ovulatory.
+  overrides: {fb_gain: 0.6, theca_activity: 1.45, n_pool: 36.0}
+pcos_ha:
+  label: Hyperandrogenic archetype (HA)
+  description: Background traits plus high intrinsic theca steroidogenic activity.
+  overrides: {fb_gain: 0.6, theca_activity: 2.4, n_pool: 36.0}
+pcos_ob:
+  label: Obesity and insulin-resistance archetype (OB)
+  description: Background traits plus body weight 95 kg, low metabolic insulin sensitivity and insulin-responsive theca.
+  overrides: {fb_gain: 0.6, theca_activity: 1.45, n_pool: 36.0, W0: 95.0, S_I: 0.3, gamma_ins_theca: 0.6}
+pcos_shbg:
+  label: High-SHBG archetype (SHBG)
+  description: Background traits plus higher hepatic SHBG capacity, larger pool and moderately raised theca activity.
+  overrides: {fb_gain: 0.6, theca_activity: 1.9, n_pool: 40.0, SHBG_max: 110.0}
+pcos_lh:
+  label: High-LH and AMH archetype (LH)
+  description: Strongly reduced steroid feedback on GnRH, large follicle pool and higher AMH per follicle.
+  overrides: {fb_gain: 0.35, theca_activity: 1.45, n_pool: 44.0, amh_per_follicle: 0.14}
+pcos_combined:
+  label: Combined moderate defects
+  description: Calibration archetype with moderate neuroendocrine, theca, follicle-pool and metabolic defects.
+  overrides: {fb_gain: 0.6, theca_activity: 1.6, n_pool: 40.0, S_I: 0.4, W0: 80.0, gamma_ins_theca: 0.5}

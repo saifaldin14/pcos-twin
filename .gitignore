@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Data: raw NHANES files are downloaded by scripts/fetch_nhanes.py
+data/raw/
+data/derived/*.parquet
+data/jobs.sqlite*
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+web/node_modules/
+web/dist/
+
+# OS / editor
+.DS_Store
+.vscode/
+_tune*.png

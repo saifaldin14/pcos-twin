@@ -1,0 +1,285 @@
+{
+ "names": [
+  "fb_gain",
+  "n_pool",
+  "theta_FSH",
+  "amh_per_follicle",
+  "T_adrenal",
+  "theca_activity",
+  "gamma_ins_theca",
+  "SHBG_max",
+  "S_I",
+  "beta"
+ ],
+ "n_runs": 384,
+ "n_base": 32,
+ "indices": {
+  "ovulations_90d": {
+   "S1": {
+    "fb_gain": 0.1376,
+    "n_pool": 0.1724,
+    "theta_FSH": 0.269,
+    "amh_per_follicle": 0.4464,
+    "T_adrenal": -0.0032,
+    "theca_activity": 0.3562,
+    "gamma_ins_theca": -0.0032,
+    "SHBG_max": -0.0032,
+    "S_I": 0.1071,
+    "beta": -0.0032
+   },
+   "ST": {
+    "fb_gain": 0.3036,
+    "n_pool": 0.6339,
+    "theta_FSH": 0.5,
+    "amh_per_follicle": 0.3214,
+    "T_adrenal": 0.0089,
+    "theca_activity": 0.2054,
+    "gamma_ins_theca": 0.0089,
+    "SHBG_max": 0.0089,
+    "S_I": 0.0536,
+    "beta": 0.0089
+   },
+   "ST_conf": {
+    "fb_gain": 0.2419,
+    "n_pool": 0.4174,
+    "theta_FSH": 0.2746,
+    "amh_per_follicle": 0.2892,
+    "T_adrenal": 0.0194,
+    "theca_activity": 0.1583,
+    "gamma_ins_theca": 0.0198,
+    "SHBG_max": 0.0194,
+    "S_I": 0.0641,
+    "beta": 0.0194
+   }
+  },
+  "mean_T": {
+   "S1": {
+    "fb_gain": -0.0244,
+    "n_pool": 0.3708,
+    "theta_FSH": -0.0452,
+    "amh_per_follicle": 0.0914,
+    "T_adrenal": 0.6181,
+    "theca_activity": 0.3653,
+    "gamma_ins_theca": -0.0286,
+    "SHBG_max": 0.0006,
+    "S_I": 0.0254,
+    "beta": 0.0057
+   },
+   "ST": {
+    "fb_gain": 0.0018,
+    "n_pool": 0.2785,
+    "theta_FSH": 0.0177,
+    "amh_per_follicle": 0.0265,
+    "T_adrenal": 0.5894,
+    "theca_activity": 0.2305,
+    "gamma_ins_theca": 0.012,
+    "SHBG_max": 0.0,
+    "S_I": 0.0106,
+    "beta": 0.0014
+   },
+   "ST_conf": {
+    "fb_gain": 0.0015,
+    "n_pool": 0.1648,
+    "theta_FSH": 0.0182,
+    "amh_per_follicle": 0.03,
+    "T_adrenal": 0.2006,
+    "theca_activity": 0.166,
+    "gamma_ins_theca": 0.0082,
+    "SHBG_max": 0.0,
+    "S_I": 0.0052,
+    "beta": 0.0009
+   }
+  },
+  "free_T": {
+   "S1": {
+    "fb_gain": 0.0379,
+    "n_pool": 0.0572,
+    "theta_FSH": -0.0428,
+    "amh_per_follicle": 0.0398,
+    "T_adrenal": 0.222,
+    "theca_activity": 0.2863,
+    "gamma_ins_theca": 0.0198,
+    "SHBG_max": 0.5435,
+    "S_I": 0.1377,
+    "beta": -0.011
+   },
+   "ST": {
+    "fb_gain": 0.0663,
+    "n_pool": 0.353,
+    "theta_FSH": 0.0434,
+    "amh_per_follicle": 0.0604,
+    "T_adrenal": 0.35,
+    "theca_activity": 0.1923,
+    "gamma_ins_theca": 0.0906,
+    "SHBG_max": 0.3613,
+    "S_I": 0.1849,
+    "beta": 0.0543
+   },
+   "ST_conf": {
+    "fb_gain": 0.0713,
+    "n_pool": 0.2631,
+    "theta_FSH": 0.0293,
+    "amh_per_follicle": 0.0513,
+    "T_adrenal": 0.2134,
+    "theca_activity": 0.1251,
+    "gamma_ins_theca": 0.1341,
+    "SHBG_max": 0.2442,
+    "S_I": 0.1535,
+    "beta": 0.0352
+   }
+  },
+  "SHBG": {
+   "S1": {
+    "fb_gain": -0.0027,
+    "n_pool": -0.002,
+    "theta_FSH": 0.0025,
+    "amh_per_follicle": 0.0034,
+    "T_adrenal": -0.0043,
+    "theca_activity": 0.0156,
+    "gamma_ins_theca": -0.0082,
+    "SHBG_max": 1.0781,
+    "S_I": 0.189,
+    "beta": 0.0441
+   },
+   "ST": {
+    "fb_gain": 0.0006,
+    "n_pool": 0.0031,
+    "theta_FSH": 0.0005,
+    "amh_per_follicle": 0.0004,
+    "T_adrenal": 0.0054,
+    "theca_activity": 0.0026,
+    "gamma_ins_theca": 0.0004,
+    "SHBG_max": 0.8128,
+    "S_I": 0.1748,
+    "beta": 0.0203
+   },
+   "ST_conf": {
+    "fb_gain": 0.0005,
+    "n_pool": 0.0023,
+    "theta_FSH": 0.0004,
+    "amh_per_follicle": 0.0002,
+    "T_adrenal": 0.0024,
+    "theca_activity": 0.0018,
+    "gamma_ins_theca": 0.0002,
+    "SHBG_max": 0.2237,
+    "S_I": 0.0868,
+    "beta": 0.0108
+   }
+  },
+  "mean_AMH": {
+   "S1": {
+    "fb_gain": -0.0009,
+    "n_pool": 0.3241,
+    "theta_FSH": -0.0037,
+    "amh_per_follicle": 0.8789,
+    "T_adrenal": -0.0001,
+    "theca_activity": 0.0372,
+    "gamma_ins_theca": -0.0022,
+    "SHBG_max": -0.0001,
+    "S_I": -0.0004,
+    "beta": -0.0003
+   },
+   "ST": {
+    "fb_gain": 0.0,
+    "n_pool": 0.3296,
+    "theta_FSH": 0.0002,
+    "amh_per_follicle": 0.5509,
+    "T_adrenal": 0.0,
+    "theca_activity": 0.0047,
+    "gamma_ins_theca": 0.0004,
+    "SHBG_max": 0.0,
+    "S_I": 0.0004,
+    "beta": 0.0
+   },
+   "ST_conf": {
+    "fb_gain": 0.0,
+    "n_pool": 0.2569,
+    "theta_FSH": 0.0001,
+    "amh_per_follicle": 0.2169,
+    "T_adrenal": 0.0,
+    "theca_activity": 0.0044,
+    "gamma_ins_theca": 0.0005,
+    "SHBG_max": 0.0,
+    "S_I": 0.0003,
+    "beta": 0.0001
+   }
+  },
+  "mean_AFC": {
+   "S1": {
+    "fb_gain": 0.0052,
+    "n_pool": 0.7406,
+    "theta_FSH": 0.0054,
+    "amh_per_follicle": -0.0075,
+    "T_adrenal": -0.0005,
+    "theca_activity": 0.0004,
+    "gamma_ins_theca": -0.0001,
+    "SHBG_max": -0.0005,
+    "S_I": 0.0011,
+    "beta": -0.0004
+   },
+   "ST": {
+    "fb_gain": 0.0001,
+    "n_pool": 0.7535,
+    "theta_FSH": 0.0003,
+    "amh_per_follicle": 0.0001,
+    "T_adrenal": 0.0,
+    "theca_activity": 0.0001,
+    "gamma_ins_theca": 0.0,
+    "SHBG_max": 0.0,
+    "S_I": 0.0,
+    "beta": 0.0
+   },
+   "ST_conf": {
+    "fb_gain": 0.0001,
+    "n_pool": 0.376,
+    "theta_FSH": 0.0002,
+    "amh_per_follicle": 0.0001,
+    "T_adrenal": 0.0,
+    "theca_activity": 0.0001,
+    "gamma_ins_theca": 0.0,
+    "SHBG_max": 0.0,
+    "S_I": 0.0,
+    "beta": 0.0
+   }
+  },
+  "insulin": {
+   "S1": {
+    "fb_gain": 0.0,
+    "n_pool": 0.0,
+    "theta_FSH": 0.0,
+    "amh_per_follicle": 0.0,
+    "T_adrenal": 0.0,
+    "theca_activity": 0.0,
+    "gamma_ins_theca": 0.0,
+    "SHBG_max": 0.0,
+    "S_I": 0.9164,
+    "beta": 0.1939
+   },
+   "ST": {
+    "fb_gain": 0.0,
+    "n_pool": 0.0,
+    "theta_FSH": 0.0,
+    "amh_per_follicle": 0.0,
+    "T_adrenal": 0.0,
+    "theca_activity": 0.0,
+    "gamma_ins_theca": 0.0,
+    "SHBG_max": 0.0,
+    "S_I": 0.8062,
+    "beta": 0.1115
+   },
+   "ST_conf": {
+    "fb_gain": 0.0,
+    "n_pool": 0.0,
+    "theta_FSH": 0.0,
+    "amh_per_follicle": 0.0,
+    "T_adrenal": 0.0,
+    "theca_activity": 0.0,
+    "gamma_ins_theca": 0.0,
+    "SHBG_max": 0.0,
+    "S_I": 0.2843,
+    "beta": 0.0579
+   }
+  }
+ },
+ "seconds": 23.1
+}

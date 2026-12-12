@@ -1,0 +1,167 @@
+# Parameter registry for the PCOS tipping-point twin.
+# Each entry: value, unit, module, description, basis, source, patient, prior_sd.
+#   basis: literature | fallback (older source, labelled) | calibrated (tuned to reference
+#          physiology in tests/validation) | assumption (structural choice, no direct data)
+#   source: BibTeX key in the literature review (references.bib) where applicable
+#   patient: true if the parameter varies between individuals and is identified per twin
+#   prior_sd: log-scale SD of the lognormal population prior (patient parameters only)
+# Reference values describe an ovulatory woman (healthy reference twin). Time unit: days.
+
+# ---------------- Neuroendocrine (HPO) ----------------
+f_min: {value: 0.2, unit: pulses/h, module: hpo, description: GnRH pulse frequency under maximal steroid feedback, basis: calibrated, source: filicori1986}
+f_max: {value: 1.15, unit: pulses/h, module: hpo, description: GnRH pulse frequency without steroid feedback, basis: calibrated, source: cotellessa2026}
+K_P4_f: {value: 2.191, unit: ng/mL, module: hpo, description: Progesterone level giving unit feedback on pulse frequency, basis: calibrated, source: moore2025}
+K_E2_f: {value: 1.0e6, unit: pg/mL, module: hpo, description: Oestradiol feedback constant on frequency (effectively off), basis: assumption, source: moore2025}
+fb_gain: {value: 1.0, unit: '-', module: hpo, description: Gain of sex-steroid negative feedback on GnRH frequency (PCOS < 1), basis: assumption, source: moore2025, patient: true, prior_sd: 0.35}
+K_FT_fb: {value: 27.82, unit: pg/mL, module: hpo, description: Free testosterone at which progesterone feedback is halved, basis: calibrated, source: moore2025}
+n_FT_fb: {value: 2.0, unit: '-', module: hpo, description: Hill exponent of androgen block of feedback, basis: assumption}
+coc_fb: {value: 30.0, unit: '-', module: hpo, description: Feedback contribution of a combined oral contraceptive at full effect, basis: assumption}
+k_f: {value: 12.0, unit: 1/day, module: hpo, description: Relaxation rate of pulse frequency, basis: assumption}
+K_f_LH: {value: 0.8813, unit: pulses/h, module: hpo, description: Frequency for half-maximal LH synthesis preference, basis: calibrated, source: cotellessa2026}
+v0_LH: {value: 6.859, unit: IU/L/day, module: hpo, description: Basal LH synthesis, basis: calibrated}
+v1_LH: {value: 400.0, unit: IU/L/day, module: hpo, description: Oestradiol-stimulated LH synthesis, basis: calibrated}
+Km_E2_LH: {value: 180.0, unit: pg/mL, module: hpo, description: Oestradiol for half-maximal LH synthesis stimulation, basis: calibrated}
+n_E2_LH: {value: 6.0, unit: '-', module: hpo, description: Hill exponent of oestradiol stimulation of LH synthesis, basis: calibrated}
+Ki_P4_LH: {value: 49.57, unit: ng/mL, module: hpo, description: Progesterone inhibition of LH synthesis, basis: calibrated}
+k0_rel_LH: {value: 0.05, unit: 1/day, module: hpo, description: Basal LH release rate, basis: calibrated}
+k1_rel_LH: {value: 0.2, unit: 1/day per pulse/h, module: hpo, description: Pulse-frequency-dependent LH release, basis: calibrated}
+c_surge_LH: {value: 146.0, unit: '-', module: hpo, description: Fold increase of LH release at full surge gate, basis: calibrated}
+E2_surge: {value: 320.0, unit: pg/mL, module: hpo, description: Oestradiol threshold of the positive-feedback surge gate, basis: calibrated}
+n_surge: {value: 10.0, unit: '-', module: hpo, description: Steepness of the surge gate, basis: calibrated}
+K_P4_surge: {value: 2.0, unit: ng/mL, module: hpo, description: Progesterone that halves the surge gate, basis: calibrated}
+k_Z: {value: 30.0, unit: 1/day, module: hpo, description: Rate of the surge generator, basis: calibrated}
+z_basal: {value: 0.01207, unit: '-', module: hpo, description: Basal excitation of the surge generator, basis: calibrated}
+K_Z: {value: 0.5795, unit: '-', module: hpo, description: Activity for half-maximal self-excitation of the surge generator, basis: calibrated}
+k_Z_off: {value: 0.9841, unit: '-', module: hpo, description: Relative decay of surge activity, basis: calibrated}
+k_R_on: {value: 1.975, unit: 1/day, module: hpo, description: Build-up of surge refractoriness, basis: calibrated}
+K_R: {value: 0.3, unit: '-', module: hpo, description: Refractoriness that halves surge excitability, basis: assumption}
+k_R_off: {value: 0.2466, unit: 1/day, module: hpo, description: Recovery from surge refractoriness, basis: calibrated}
+k_clear_LH: {value: 2.01, unit: 1/day, module: hpo, description: Serum LH clearance, basis: calibrated}
+K_f_FSH: {value: 0.9989, unit: pulses/h, module: hpo, description: Frequency above which FSH synthesis preference falls, basis: calibrated}
+v_FSH: {value: 199.8, unit: IU/L/day, module: hpo, description: Maximal FSH synthesis, basis: calibrated}
+Ki_Inh_FSH: {value: 247.6, unit: pg/mL, module: hpo, description: Inhibin inhibition constant of FSH synthesis, basis: calibrated}
+Ki_E2_FSH: {value: 20.07, unit: pg/mL, module: hpo, description: Oestradiol inhibition constant of FSH synthesis, basis: calibrated}
+Ki_P4_FSH: {value: 0.2508, unit: ng/mL, module: hpo, description: Progesterone inhibition constant of FSH synthesis, basis: calibrated}
+k0_rel_FSH: {value: 0.5, unit: 1/day, module: hpo, description: Basal FSH release, basis: calibrated}
+k1_rel_FSH: {value: 0.5, unit: 1/day per pulse/h, module: hpo, description: Frequency-dependent FSH release, basis: calibrated}
+c_surge_FSH: {value: 10.0, unit: '-', module: hpo, description: Fold increase of FSH release at full surge gate, basis: calibrated}
+k_clear_FSH: {value: 2.31, unit: 1/day, module: hpo, description: FSH clearance (apparent half-life 7.2 h), basis: literature, source: zhang2023fsh}
+Emax_gan: {value: 0.5, unit: '-', module: pkpd, description: Maximal fractional block of gonadotropin release by a GnRH antagonist, basis: calibrated, source: cotellessa2026}
+
+# ---------------- Follicle cohort and ovary ----------------
+n_pool: {value: 24.0, unit: follicles, module: ovary, description: Recruitable antral pool across both ovaries, basis: calibrated, source: teede2023, patient: true, prior_sd: 0.45}
+theta_FSH: {value: 7.982, unit: IU/L, module: ovary, description: Lowest FSH threshold in the cohort, basis: calibrated, patient: true, prior_sd: 0.15}
+theta_spread: {value: 3.998, unit: '-', module: ovary, description: Relative spread of FSH thresholds across the cohort, basis: calibrated}
+n_FSH: {value: 6.0, unit: '-', module: ovary, description: Steepness of FSH dependence of growth, basis: assumption}
+a_AMH_theta: {value: 0.6, unit: '-', module: ovary, description: Maximal AMH-induced rise of FSH threshold, basis: assumption, source: abbott2024}
+K_AMH_theta: {value: 4.0, unit: ng/mL, module: ovary, description: AMH for half-maximal threshold rise, basis: assumption, source: abbott2024}
+phi_select: {value: 0.8574, unit: '-', module: ovary, description: Fractional threshold reduction of large follicles (selection), basis: calibrated}
+s_select: {value: 5.0, unit: mm, module: ovary, description: Diameter at which selection lowers the threshold, basis: calibrated}
+s_LHR: {value: 10.0, unit: mm, module: ovary, description: Diameter at which granulosa cells acquire LH responsiveness, basis: calibrated}
+K_LH_fol: {value: 11.39, unit: IU/L, module: ovary, description: LH for half-maximal growth support of large follicles, basis: calibrated}
+a_arrest: {value: 2.0, unit: '-', module: ovary, description: Maximal fractional rise of the FSH threshold of arrested follicles (set by manual scan), basis: calibrated, source: abbott2024}
+K_arrest: {value: 2.4, unit: relative, module: ovary, description: Intra-ovarian androgen giving half-maximal follicle arrest (set by manual scan), basis: calibrated, source: abbott2024}
+n_arrest: {value: 4.0, unit: '-', module: ovary, description: Steepness of androgen arrest, basis: assumption}
+s_arrest: {value: 7.0, unit: mm, module: ovary, description: Diameter beyond which androgen arrest acts, basis: assumption}
+r_grow: {value: 5.919, unit: mm/day, module: ovary, description: Maximal follicle growth rate, basis: calibrated, source: hramyka2026}
+g_small: {value: 0.5187, unit: '-', module: ovary, description: Relative growth rate of small antral follicles versus selected follicles, basis: calibrated, source: hramyka2026}
+s_max: {value: 40.0, unit: mm, module: ovary, description: Asymptotic diameter of the growth law, basis: calibrated}
+r_atresia: {value: 0.4, unit: 1/day, module: ovary, description: Regression rate without gonadotropin support, basis: assumption}
+s_min: {value: 2.0, unit: mm, module: ovary, description: Recruitable follicle diameter, basis: literature, source: teede2023}
+s_postmature: {value: 24.0, unit: mm, module: ovary, description: Diameter beyond which an unruptured follicle loses support and regresses, basis: assumption}
+K_P4_fol: {value: 7.925, unit: ng/mL, module: ovary, description: Progesterone halving follicle growth support (luteal suppression), basis: calibrated}
+k_lut: {value: 0.1001, unit: 1/day, module: ovary, description: Surge-induced luteinisation rate of non-ruptured large follicles, basis: calibrated}
+k_ov: {value: 20.0, unit: 1/day, module: ovary, description: Rate of follicle rupture under a full LH surge, basis: calibrated}
+s_ov: {value: 13.0, unit: mm, module: ovary, description: Minimal diameter for ovulation, basis: calibrated}
+K_LH_ov: {value: 29.19, unit: IU/L, module: ovary, description: LH for half-maximal ovulation gate, basis: calibrated}
+luteal_span: {value: 9.587, unit: day, module: ovary, description: Mean corpus luteum lifespan, basis: calibrated}
+e0: {value: 25.0, unit: pg/mL, module: ovary, description: Non-follicular oestradiol, basis: calibrated}
+e_fol: {value: 6.49, unit: pg/mL, module: ovary, description: Follicular oestradiol per unit granulosa mass, basis: calibrated}
+K_FSH_arom: {value: 3.0, unit: IU/L, module: ovary, description: FSH for half-maximal aromatase, basis: assumption}
+K_AMH_arom: {value: 8.0, unit: ng/mL, module: ovary, description: AMH that halves aromatase activity, basis: assumption, source: abbott2024}
+e_CL: {value: 180.0, unit: pg/mL, module: ovary, description: Luteal oestradiol per unit corpus luteum, basis: calibrated}
+p0: {value: 0.4, unit: ng/mL, module: ovary, description: Non-luteal progesterone, basis: calibrated}
+p_CL: {value: 11.59, unit: ng/mL, module: ovary, description: Luteal progesterone per unit corpus luteum, basis: calibrated}
+i0: {value: 20.0, unit: pg/mL, module: ovary, description: Basal inhibin, basis: calibrated}
+i_B: {value: 53.35, unit: pg/mL, module: ovary, description: Inhibin B per mid-antral follicle, basis: calibrated}
+i_A: {value: 59.96, unit: pg/mL, module: ovary, description: Inhibin A per unit dominant follicle area, basis: calibrated}
+i_CL: {value: 150.0, unit: pg/mL, module: ovary, description: Luteal inhibin per unit corpus luteum, basis: calibrated}
+k_E2: {value: 20.0, unit: 1/day, module: ovary, description: Oestradiol equilibration rate, basis: assumption}
+k_P4: {value: 20.0, unit: 1/day, module: ovary, description: Progesterone equilibration rate, basis: assumption}
+k_Inh: {value: 10.0, unit: 1/day, module: ovary, description: Inhibin equilibration rate, basis: assumption}
+amh_base: {value: 0.3, unit: ng/mL, module: ovary, description: AMH from pre-antral follicles outside the cohort, basis: calibrated}
+amh_per_follicle: {value: 0.11, unit: ng/mL, module: ovary, description: AMH per small antral follicle (re-calibrated from the blueprint value), basis: calibrated, source: moolhuijsen2022, patient: true, prior_sd: 0.45}
+amh_androgen: {value: 0.5975, unit: '-', module: ovary, description: Androgen-driven increase of AMH per follicle, basis: calibrated, source: abbott2024}
+t_half_AMH: {value: 1.15, unit: day, module: ovary, description: AMH half-life (27.6 h), basis: fallback, source: griesinger2012}
+
+# ---------------- Androgens and SHBG ----------------
+T_adrenal: {value: 0.17, unit: ng/mL, module: androgen, description: Adrenal and peripheral testosterone, basis: calibrated, patient: true, prior_sd: 0.4}
+t_theca: {value: 0.2501, unit: ng/mL, module: androgen, description: Ovarian testosterone at unit theca mass and drives, basis: calibrated}
+theca_activity: {value: 1.0, unit: '-', module: androgen, description: Intrinsic theca steroidogenic activity (PCOS > 1), basis: assumption, source: sankaranarayanan2025, patient: true, prior_sd: 0.35}
+K_LH_T: {value: 3.0, unit: IU/L, module: androgen, description: LH for half-maximal theca stimulation, basis: assumption}
+gamma_ins_theca: {value: 0.3, unit: '-', module: androgen, description: Theca insulin sensitivity (separate from metabolic S_I), basis: assumption, source: chen2025ir, patient: true, prior_sd: 0.4}
+I_ref: {value: 10.0, unit: uU/mL, module: androgen, description: Reference fasting insulin for theca drive, basis: assumption}
+T_ov_ref: {value: 0.18, unit: ng/mL, module: androgen, description: Ovarian testosterone defining unit intra-ovarian androgen, basis: calibrated}
+k_T: {value: 10.0, unit: 1/day, module: androgen, description: Testosterone equilibration rate, basis: assumption}
+SHBG_max: {value: 83.0, unit: nmol/L, module: shbg, description: Maximal hepatic SHBG level, basis: calibrated, patient: true, prior_sd: 0.4}
+K_I_SHBG: {value: 15.0, unit: uU/mL, module: shbg, description: Insulin halving SHBG synthesis, basis: calibrated, source: mucinski2025}
+n_I_SHBG: {value: 1.5, unit: '-', module: shbg, description: Hill exponent of insulin suppression of SHBG, basis: assumption}
+e_E2_SHBG: {value: 0.3, unit: '-', module: shbg, description: Maximal oestradiol stimulation of SHBG, basis: assumption}
+K_E2_SHBG: {value: 150.0, unit: pg/mL, module: shbg, description: Oestradiol for half-maximal SHBG stimulation, basis: assumption}
+K_FT_SHBG: {value: 30.0, unit: pg/mL, module: shbg, description: Free testosterone halving SHBG synthesis, basis: assumption}
+Emax_coc_SHBG: {value: 1.5, unit: '-', module: shbg, description: Fractional SHBG rise on a combined oral contraceptive, basis: calibrated, source: melin2024}
+t_half_SHBG: {value: 7.1, unit: day, module: shbg, description: SHBG half-life prior (re-estimated in calibration), basis: fallback, source: anderson1976}
+
+# ---------------- Metabolic ----------------
+R0: {value: 570.0, unit: mg/dL/day, module: metabolic, description: Fasting hepatic glucose output, basis: calibrated, source: cobelli2022}
+E_G0: {value: 1.44, unit: 1/day, module: metabolic, description: Insulin-independent glucose effectiveness, basis: literature, source: cobelli2022}
+S_I: {value: 0.72, unit: mL/uU/day, module: metabolic, description: Metabolic insulin sensitivity at reference weight, basis: calibrated, source: cobelli2022, patient: true, prior_sd: 0.6}
+beta: {value: 7.5, unit: uU/mL, module: metabolic, description: Insulin secretion capacity at G = 90 mg/dL, basis: calibrated, patient: true, prior_sd: 0.45}
+p_beta: {value: 3.0, unit: '-', module: metabolic, description: Glucose sensitivity exponent of insulin secretion, basis: assumption}
+alpha_W_SI: {value: 1.0, unit: '-', module: metabolic, description: Elasticity of insulin sensitivity with weight, basis: assumption, source: mucinski2025}
+W0: {value: 60.0, unit: kg, module: metabolic, description: Baseline body weight (covariate), basis: assumption, patient: true}
+height_m: {value: 1.63, unit: m, module: metabolic, description: Height (covariate), basis: assumption, patient: true}
+tau_W: {value: 90.0, unit: day, module: metabolic, description: Time constant of weight change toward target, basis: assumption}
+lifestyle_wl_frac: {value: 0.0, unit: fraction, module: intervention, description: Target fractional weight loss from lifestyle change, basis: assumption}
+
+# ---------------- PK/PD ----------------
+met_dose_mg: {value: 0.0, unit: mg/day, module: intervention, description: Metformin daily dose, basis: assumption}
+met_start: {value: 0.0, unit: day, module: intervention, description: Metformin start, basis: assumption}
+met_stop: {value: 10000.0, unit: day, module: intervention, description: Metformin stop, basis: assumption}
+k_met: {value: 0.1, unit: 1/day, module: pkpd, description: Onset rate of metformin insulin-sensitising effect, basis: assumption, source: melin2024}
+EC50_met: {value: 0.5, unit: fraction of 2000 mg, module: pkpd, description: Metformin dose fraction for half-maximal effect, basis: assumption}
+Emax_met_SI: {value: 0.25, unit: '-', module: pkpd, description: Fractional rise of S_I at reference metformin dose, basis: calibrated, source: melin2024}
+Emax_met_HGP: {value: 0.08, unit: '-', module: pkpd, description: Fractional fall of hepatic glucose output on metformin, basis: assumption, source: graham2011}
+let_dose_mg: {value: 0.0, unit: mg/day, module: intervention, description: Letrozole daily dose during each course, basis: assumption}
+let_start: {value: 0.0, unit: day, module: intervention, description: Start of first letrozole treatment cycle, basis: assumption}
+let_stop: {value: 10000.0, unit: day, module: intervention, description: Letrozole stop, basis: assumption}
+let_period: {value: 30.0, unit: day, module: intervention, description: Length of a letrozole treatment cycle, basis: assumption, source: legro2014}
+let_day_first: {value: 3.0, unit: day, module: intervention, description: First dosing day within each treatment cycle, basis: literature, source: legro2014}
+let_days: {value: 5.0, unit: day, module: intervention, description: Dosing days per course, basis: literature, source: legro2014}
+t_half_let: {value: 2.0, unit: day, module: pkpd, description: Letrozole elimination half-life, basis: literature, source: puszkiel2024}
+IC50_let: {value: 0.5, unit: mg-equivalent, module: pkpd, description: Letrozole body amount for half-maximal aromatase inhibition, basis: assumption}
+Emax_let_arom: {value: 0.95, unit: '-', module: pkpd, description: Maximal aromatase inhibition, basis: assumption}
+let_T_boost: {value: 0.3, unit: '-', module: pkpd, description: Rise of ovarian testosterone under aromatase inhibition, basis: assumption}
+glp_dose_frac: {value: 0.0, unit: fraction of maintenance, module: intervention, description: GLP-1 receptor agonist dose relative to maintenance, basis: assumption}
+glp_start: {value: 0.0, unit: day, module: intervention, description: GLP-1RA start, basis: assumption}
+glp_stop: {value: 10000.0, unit: day, module: intervention, description: GLP-1RA stop, basis: assumption}
+t_half_glp: {value: 7.0, unit: day, module: pkpd, description: Semaglutide elimination half-life, basis: literature, source: overgaard2021}
+EC50_glp: {value: 0.5, unit: fraction, module: pkpd, description: GLP-1RA exposure for half-maximal effect, basis: assumption}
+Emax_glp_W: {value: 0.15, unit: fraction, module: pkpd, description: Maximal target weight loss on GLP-1RA, basis: assumption, source: goldberg2024}
+Emax_glp_SI: {value: 0.1, unit: '-', module: pkpd, description: Weight-independent S_I gain on GLP-1RA, basis: assumption}
+ino_dose_g: {value: 0.0, unit: g/day, module: intervention, description: Myo-inositol daily dose, basis: assumption}
+ino_start: {value: 0.0, unit: day, module: intervention, description: Inositol start, basis: assumption}
+ino_stop: {value: 10000.0, unit: day, module: intervention, description: Inositol stop, basis: assumption}
+k_ino: {value: 0.1, unit: 1/day, module: pkpd, description: Onset rate of inositol effect, basis: assumption, source: fitz2024}
+EC50_ino: {value: 0.5, unit: fraction of 4 g, module: pkpd, description: Inositol dose fraction for half-maximal effect, basis: assumption}
+Emax_ino_SI: {value: 0.12, unit: '-', module: pkpd, description: Fractional S_I gain on inositol, basis: assumption, source: fitz2024}
+coc_on: {value: 0.0, unit: '0/1', module: intervention, description: Combined oral contraceptive switch (ovarian suppression held through the pill-free week), basis: assumption}
+coc_start: {value: 0.0, unit: day, module: intervention, description: COCP start, basis: assumption}
+coc_stop: {value: 10000.0, unit: day, module: intervention, description: COCP stop, basis: assumption}
+k_coc: {value: 2.0, unit: 1/day, module: pkpd, description: COCP effect onset and offset rate, basis: assumption}
+coc_syn: {value: 2.0, unit: '-', module: pkpd, description: Suppression of gonadotropin synthesis by a COCP, basis: assumption}
+gan_dose_frac: {value: 0.0, unit: fraction, module: intervention, description: Low-dose GnRH antagonist exposure relative to reference, basis: assumption}
+gan_start: {value: 0.0, unit: day, module: intervention, description: GnRH antagonist start, basis: assumption}
+gan_stop: {value: 10000.0, unit: day, module: intervention, description: GnRH antagonist stop, basis: assumption}
+k_gan: {value: 1.0, unit: 1/day, module: pkpd, description: GnRH antagonist effect rate, basis: assumption}
+EC50_gan: {value: 0.5, unit: fraction, module: pkpd, description: GnRH antagonist exposure for half-maximal effect, basis: assumption}
